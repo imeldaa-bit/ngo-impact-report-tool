@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NGO Impact Report Generator</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="card">
+    <h1>NGO Impact Report Generator</h1>
+    <p class="subtitle">
+      Upload a spreadsheet of field data &mdash; patients treated, locations,
+      dates, program names, and similar records &mdash; and generate a
+      polished, donor-ready PDF impact report in minutes.
+    </p>
+
+    {% if error %}
+      <div class="alert">{{ error }}</div>
+    {% endif %}
+
+    <form id="report-form" action="{{ url_for('generate') }}" method="post" enctype="multipart/form-data">
+      <label for="org_name">Organization name <span class="optional">(optional)</span></label>
+      <input
+        type="text"
+        id="org_name"
+        name="org_name"
+        placeholder="e.g. Hope Health Initiative"
+        value="{{ org_name or '' }}"
+      >
+
+      <label for="report_title">Report title <span class="optional">(optional)</span></label>
+      <input
+        type="text"
+        id="report_title"
+        name="report_title"
+        placeholder="e.g. Q2 2026 Field Impact Report"
+        value="{{ report_title or '' }}"
+      >
+
+      <label for="data_file">Field data file</label>
+      <div class="file-input">
+        <input
+          type="file"
+          id="data_file"
+          name="data_file"
+          accept=".csv,.xlsx,.xls"
+          required
+        >
+        <p class="file-hint">Accepted formats: .csv, .xlsx, .xls</p>
+      </div>
+
+      <button type="submit" id="generate-btn">Generate Report</button>
+    </form>
+
+    <div id="loading" class="loading" hidden>
+      <div class="spinner"></div>
+      <p>Analyzing your data and generating the report&hellip; this can take a minute or two.</p>
+    </div>
+
+    <p class="footnote">
+      Your data is processed temporarily to generate the report and is not
+      stored. Numeric and categorical columns are summarized automatically,
+      and an AI model writes the narrative sections &mdash; always review the
+      final report before sharing it with donors.
+    </p>
+  </main>
+
+  <script>
+    const form = document.getElementById('report-form');
+    const loading = document.getElementById('loading');
+    const button = document.getElementById('generate-btn');
+
+    form.addEventListener('submit', () => {
+      loading.hidden = false;
+      button.disabled = true;
+      button.textContent = 'Generating…';
+    });
+  </script>
+</body>
+</html>

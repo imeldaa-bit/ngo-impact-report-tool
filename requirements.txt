@@ -1,0 +1,7 @@
+flask
+python-dotenv
+openai
+reportlab
+pandas
+openpyxl
+matplotlib
